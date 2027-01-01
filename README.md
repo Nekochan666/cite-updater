@@ -107,29 +107,3 @@ code-signing certificate. Keep publishing `latest.yml`, the installer and its
 `.blockmap` together on the latest non-prerelease GitHub Release, and do not
 mark that release as a pre-release. The updater uses the `generic` provider,
 not the `github` provider.
-
-## Publishing a release manually
-
-1. On GitHub, create the public repository `Nekochan666/cite-updater`. Upload
-   `README.md`, `LICENSE` and `.gitignore` from this folder. Do not upload the
-   installer or `.blockmap` to the repository files.
-2. Open **Releases > Draft a new release**. Create tag `v0.1.0` on publish.
-3. Set the title to `Cite Nodes v0.1.0 - First Early Access build` and paste
-   `release/v0.1.0/RELEASE_NOTES.md` as the description. The website parses
-   this title and body into its latest release card and history entry, so keep
-   the `Cite Nodes v<version> - <short title>` title format and the
-   `## Highlights`, `## Notes`, `Platform:` and `SHA-256:` lines in the body.
-4. Attach these four files from `release/v0.1.0/`:
-   - `Cite-Nodes-0.1.0-x64.exe`
-   - `Cite-Nodes-0.1.0-x64.exe.blockmap`
-   - `latest.yml`
-   - `SHA256SUMS.txt`
-5. Wait for every asset to finish uploading, then choose **Publish release**.
-6. Confirm the download URL and SHA-256 shown by GitHub match the values above.
-
-For a later version, create the new `release/v<version>/` folder and repeat
-with a new `v<version>` tag. Keep the asset filenames and release-body format
-consistent so the website and update manifest keep working. The website does
-not need to be edited or redeployed for a new release to appear; the optional
-bundled fallback snapshot in the `cite-nodes` repository can be updated later
-for offline or no-JavaScript visitors.
